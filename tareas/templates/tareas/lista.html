@@ -1,0 +1,23 @@
+{% extends "tareas/base.html" %}
+{% block title %}Mis Tareas{% endblock %}
+
+{% block content %}
+  <h1>Mis tareas</h1>
+  <p><a href="{% url 'tareas:agregar' %}" class="btn btn-primary">+ Nueva tarea</a></p>
+
+  {% if tareas %}
+    <div class="list-group">
+      {% for t in tareas %}
+        <a href="{% url 'tareas:detalle' t.id %}" class="list-group-item list-group-item-action">
+          <div class="d-flex w-100 justify-content-between">
+            <h5 class="mb-1">{{ t.title }}</h5>
+            <small>{{ t.created_at }}</small>
+          </div>
+          <p class="mb-1">{{ t.description|truncatechars:120 }}</p>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-muted">No tienes tareas aún.</p>
+  {% endif %}
+{% endblock %}

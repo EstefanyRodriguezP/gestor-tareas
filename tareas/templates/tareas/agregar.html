@@ -1,0 +1,22 @@
+{% extends "tareas/base.html" %}
+{% block title %}Agregar tarea{% endblock %}
+
+{% block content %}
+  <h1>Agregar tarea</h1>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+      {{ form.title.label_tag }}
+      {{ form.title }}
+      {% for err in form.title.errors %}<div class="text-danger">{{ err }}</div>{% endfor %}
+    </div>
+    <div class="mb-3">
+      {{ form.description.label_tag }}
+      {{ form.description }}
+      {% for err in form.description.errors %}<div class="text-danger">{{ err }}</div>{% endfor %}
+    </div>
+    <button class="btn btn-primary" type="submit">Agregar</button>
+    <a href="{% url 'tareas:lista' %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+{% endblock %}
