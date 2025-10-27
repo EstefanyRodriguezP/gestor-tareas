@@ -71,7 +71,12 @@ DJANGO_SECRET_KEY=dev-secret-key-usa-solo-en-dev
 DJANGO_DEBUG=True
 DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost
 ```
-### 5. Ejecutar el servidor
+### 5. Ejecutar migraciones
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+### 6. Iniciar el servidor
 ```bash
 python manage.py runserver
 ```
